@@ -1,0 +1,101 @@
+<%- include('../../views/partials/header') %>
+<%- include('../../views/partials/navbar') %>
+
+<main class="container py-4">
+  <h2>Order Preview</h2>
+
+  <div id="preview-items" class="mb-3"></div>
+
+  <div class="card p-3 mb-3">
+    <div class="d-flex justify-content-between">
+      <strong>Subtotal:</strong>
+      <span id="subtotal">$0.00</span>
+    </div>
+    <div class="d-flex justify-content-between">
+      <span>Discount (<code>SAVE10</code>):</span>
+      <span id="discount">$0.00</span>
+    </div>
+    <hr/>
+    <div class="d-flex justify-content-between">
+      <strong>Grand Total:</strong>
+      <strong id="grand">$0.00</strong>
+    </div>
+  </div>
+
+  <form id="confirmForm" method="post" action="/order/confirm" class="card p-3">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" name="email" id="email" class="form-control" required />
+      </div>
+      <div class="col-md-6">
+        <label for="coupon" class="form-label">Coupon Code</label>
+        <input type="text" name="coupon" id="coupon" class="form-control" placeholder="SAVE10" />
+      </div>
+    </div>
+    <input type="hidden" name="items" id="itemsPayload" />
+    <div class="mt-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Confirm Order</button>
+      <a href="/cart" class="btn btn-outline-secondary">Go Back to Cart</a>
+    </div>
+  </form>
+
+  <p class="text-muted mt-3">Tip: Add items in the cart first, then open this page to preview and place your order.</p>
+</main>
+
+<script>
+  function formatCurrency(n){ return `$${Number(n).toFixed(2)}`; }
+  function getCart(){ try { return JSON.parse(localStorage.getItem('cart')) || {}; } catch { return {}; } }
+  function toArray(cartObj){ return Object.keys(cartObj).map(name => ({ name, price: cartObj[name].price, quantity: cartObj[name].quantity })); }
+
+  function render(){
+    const itemsWrap = document.getElementById('preview-items');
+    const subtotalEl = document.getElementById('subtotal');
+    const discountEl = document.getElementById('discount');
+    const grandEl = document.getElementById('grand');
+    const couponInput = document.getElementById('coupon');
+
+    const cart = getCart();
+    const items = toArray(cart);
+    itemsWrap.innerHTML = '';
+
+    let subtotal = 0;
+    items.forEach(it => {
+      const row = document.createElement('div');
+      row.className = 'd-flex justify-content-between py-1 border-bottom';
+      const itemTotal = (Number(it.price) || 0) * (Number(it.quantity) || 0);
+      subtotal += itemTotal;
+      row.innerHTML = `<span>${it.name} &times; ${it.quantity}</span><span>${formatCurrency(itemTotal)}</span>`;
+      itemsWrap.appendChild(row);
+    });
+
+    let discount = 0;
+    if ((couponInput.value || '').toUpperCase() === 'SAVE10') {
+      discount = +(subtotal * 0.10).toFixed(2);
+    }
+    const grand = +(subtotal - discount).toFixed(2);
+
+    subtotalEl.textContent = formatCurrency(subtotal);
+    discountEl.textContent = formatCurrency(discount);
+    grandEl.textContent = formatCurrency(grand);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    render();
+    document.getElementById('coupon').addEventListener('input', render);
+
+    const form = document.getElementById('confirmForm');
+    form.addEventListener('submit', (e) => {
+      const cart = getCart();
+      const itemsArr = toArray(cart);
+      if (!itemsArr.length) {
+        e.preventDefault();
+        alert('Your cart is empty. Please add items in cart.');
+        return;
+      }
+      document.getElementById('itemsPayload').value = JSON.stringify(itemsArr);
+    });
+  });
+</script>
+
+<%- include('../../views/partials/footer') %>

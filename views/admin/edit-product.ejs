@@ -1,0 +1,33 @@
+<%- include('../partials/admin/header') %>
+<%- include('../partials/admin/navbar') %>
+
+<main class="admin-main">
+  <div class="container">
+    <h2>Edit Product</h2>
+    <form action="/admin/products/<%= product._id %>?_method=PUT" method="POST">
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" value="<%= product.name %>" required>
+      </div>
+      <div>
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" step="0.01" value="<%= product.price %>" required>
+      </div>
+      <div>
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category" value="<%= product.category %>" required>
+      </div>
+      <div>
+        <label for="image">Image URL:</label>
+        <input type="text" id="image" name="image" value="<%= product.image %>" required>
+      </div>
+      <div>
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" required><%= product.description %></textarea>
+      </div>
+      <button type="submit">Update Product</button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/admin/footer') %>

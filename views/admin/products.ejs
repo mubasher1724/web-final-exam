@@ -1,0 +1,36 @@
+<%- include('../partials/admin/header') %>
+<%- include('../partials/admin/navbar') %>
+
+<main class="admin-main">
+  <div class="container">
+    <h2>Products</h2>
+    <a href="/admin/products/add" class="btn">Add New Product</a>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(product => { %>
+          <tr>
+            <td><%= product.name %></td>
+            <td>$<%= product.price %></td>
+            <td><%= product.category %></td>
+            <td>
+              <a href="/admin/products/<%= product._id %>/edit">Edit</a>
+              <form action="/admin/products/<%= product._id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/admin/footer') %>

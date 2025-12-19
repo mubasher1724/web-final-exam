@@ -1,0 +1,47 @@
+<%- include('../../views/partials/header') %>
+<%- include('../../views/partials/navbar') %>
+
+<main class="container py-4">
+  <h2>My Orders</h2>
+
+  <form method="get" action="/my-orders" class="card p-3 mb-3">
+    <label for="email" class="form-label">Enter your email</label>
+    <div class="d-flex gap-2">
+      <input type="email" id="email" name="email" class="form-control" value="<%= email %>" required />
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <% if (orders && orders.length) { %>
+    <div class="card p-3">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function(order){ %>
+            <tr>
+              <td><%= order._id %></td>
+              <td><%= new Date(order.createdAt).toLocaleString() %></td>
+              <td>$<%= Number(order.totalAmount).toFixed(2) %></td>
+              <td><%= order.status %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else if (orders && !orders.length) { %>
+    <p>No orders found for <strong><%= email %></strong>.</p>
+  <% } %>
+</main>
+
+<%- include('../../views/partials/footer') %>

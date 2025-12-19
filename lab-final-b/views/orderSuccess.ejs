@@ -1,0 +1,46 @@
+<%- include('../../views/partials/header') %>
+<%- include('../../views/partials/navbar') %>
+
+<main class="container py-4">
+  <h2>Order Success</h2>
+
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <% if (order) { %>
+  <div class="card p-3 mb-3">
+    <div><strong>Order ID:</strong> <%= order._id %></div>
+    <div><strong>Date:</strong> <%= new Date(order.createdAt).toLocaleString() %></div>
+    <div><strong>Email:</strong> <%= order.email %></div>
+    <div><strong>Status:</strong> <%= order.status %></div>
+  </div>
+
+  <h5>Items</h5>
+  <ul class="list-group mb-3">
+    <% order.items.forEach(function(it){ %>
+      <li class="list-group-item d-flex justify-content-between">
+        <span><%= it.name %> &times; <%= it.quantity %></span>
+        <span>$<%= (it.price * it.quantity).toFixed(2) %></span>
+      </li>
+    <% }) %>
+  </ul>
+
+  <div class="d-flex justify-content-between">
+    <strong>Total Amount:</strong>
+    <strong>$<%= Number(order.totalAmount).toFixed(2) %></strong>
+  </div>
+  <% } %>
+
+  <div class="mt-3">
+    <a href="/products" class="btn btn-primary">Continue Shopping</a>
+    <a href="/my-orders" class="btn btn-outline-secondary">View My Orders</a>
+  </div>
+</main>
+
+<script>
+  // Clear client cart (since original project uses localStorage)
+  try { localStorage.removeItem('cart'); } catch {}
+</script>
+
+<%- include('../../views/partials/footer') %>

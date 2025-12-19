@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container">
+    <h2 class="section-title">Our Products</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+      <form method="GET" action="/products" style="display: inline;">
+        <label for="category">Category:</label>
+        <select name="category" id="category" onchange="this.form.submit()">
+          <option value="">All Categories</option>
+          <option value="Electronics" <%= category === 'Electronics' ? 'selected' : '' %>>Electronics</option>
+          <option value="Clothing" <%= category === 'Clothing' ? 'selected' : '' %>>Clothing</option>
+          <option value="Books" <%= category === 'Books' ? 'selected' : '' %>>Books</option>
+          <option value="Accessories" <%= category === 'Accessories' ? 'selected' : '' %>>Accessories</option>
+        </select>
+
+        <label for="minPrice">Min Price:</label>
+        <input type="number" name="minPrice" id="minPrice" value="<%= minPrice || '' %>" placeholder="0">
+
+        <label for="maxPrice">Max Price:</label>
+        <input type="number" name="maxPrice" id="maxPrice" value="<%= maxPrice || '' %>" placeholder="1000">
+
+        <button type="submit">Filter</button>
+      </form>
+    </div>
+
+    <section class="product-grid">
+      <% products.forEach(product => { %>
+        <article class="product-card">
+          <div class="product-image-wrapper">
+            <img class="product-image" loading="lazy" decoding="async" src="<%= product.image %>" alt="<%= product.name %>">
+          </div>
+          <div class="card-content">
+            <h3 class="title"><%= product.name %></h3>
+            <div class="muted"><%= product.description %></div>
+            <div class="row">
+              <span class="price">$<%= product.price %></span>
+              <span class="stars">★★★★★</span>
+            </div>
+            <div class="row">
+              <span class="pill"><%= product.category %></span>
+              <button class="btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </section>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <% if (currentPage > 1) { %>
+        <a href="?page=<%= currentPage - 1 %>&limit=<%= limit %><%= category ? '&category=' + category : '' %><%= minPrice ? '&minPrice=' + minPrice : '' %><%= maxPrice ? '&maxPrice=' + maxPrice : '' %>">&laquo; Previous</a>
+      <% } %>
+
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <a href="?page=<%= i %>&limit=<%= limit %><%= category ? '&category=' + category : '' %><%= minPrice ? '&minPrice=' + minPrice : '' %><%= maxPrice ? '&maxPrice=' + maxPrice : '' %>" class="<%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+      <% } %>
+
+      <% if (currentPage < totalPages) { %>
+        <a href="?page=<%= currentPage + 1 %>&limit=<%= limit %><%= category ? '&category=' + category : '' %><%= minPrice ? '&minPrice=' + minPrice : '' %><%= maxPrice ? '&maxPrice=' + maxPrice : '' %>">Next &raquo;</a>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

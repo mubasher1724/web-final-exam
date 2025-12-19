@@ -1,0 +1,124 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container">
+    <section class="hero-banner">
+      <div class="hero-content">
+        <div>
+          <h1>Discover Our New Collection</h1>
+          <p>Handpicked styles and essentials for the season.</p>
+          <a class="btn" href="/products">Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Featured products</h2>
+    <div class="filters">
+      <span class="chip">All</span>
+      <span class="chip">Audio</span>
+      <span class="chip">Electronics</span>
+      <span class="chip">Watches</span>
+      <span class="chip">Accessories</span>
+    </div>
+    <section class="product-grid">
+      <article class="product-card">
+        <div class="product-image-wrapper">
+          <span class="badge">Best Seller</span>
+          <img class="product-image" loading="lazy" decoding="async" src="/images/product1.svg" alt="Smartphone">
+        </div>
+        <div class="card-content">
+          <h3 class="title">Smartphone</h3>
+          <div class="muted">Latest model with advanced features</div>
+          <div class="row">
+            <span class="price">$299</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <div class="row">
+            <span class="pill">Free shipping</span>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-image-wrapper">
+          <img class="product-image" loading="lazy" decoding="async" src="/images/product2.svg" alt="Laptop">
+        </div>
+        <div class="card-content">
+          <h3 class="title">Laptop</h3>
+          <div class="muted">High-performance for work and play</div>
+          <div class="row">
+            <span class="price">$799</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+          <div class="row">
+            <span class="pill">2 colors</span>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-image-wrapper">
+          <span class="badge">New</span>
+          <img class="product-image" loading="lazy" decoding="async" src="/images/product3.svg" alt="Smart Watch">
+        </div>
+        <div class="card-content">
+          <h3 class="title">Smart Watch</h3>
+          <div class="muted">Track fitness and stay connected</div>
+          <div class="row">
+            <span class="price">$199</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <div class="row">
+            <span class="pill">2-year warranty</span>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-image-wrapper">
+          <img class="product-image" loading="lazy" decoding="async" src="/images/product4.svg" alt="Headphones">
+        </div>
+        <div class="card-content">
+          <h3 class="title">Headphones</h3>
+          <div class="muted">Premium sound quality</div>
+          <div class="row">
+            <span class="price">$79</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+          <div class="row">
+            <span class="pill">Popular</span>
+            <button class="btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Shop by category</h2>
+    <section class="categories">
+      <a class="cat" href="/products">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Electronics">
+        <span class="label">Electronics</span>
+      </a>
+      <a class="cat" href="/products">
+        <img src="https://images.unsplash.com/photo-1520975661595-6456f4fbf911?q=80&w=1200&auto=format&fit=crop" alt="Accessories">
+        <span class="label">Accessories</span>
+      </a>
+      <a class="cat" href="/products">
+        <img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?q=80&w=1200&auto=format&fit=crop" alt="Watches">
+        <span class="label">Watches</span>
+      </a>
+      <a class="cat" href="/products">
+        <img src="https://images.unsplash.com/photo-1520974722078-3f1f3f1bd2a2?q=80&w=1200&auto=format&fit=crop" alt="Sale">
+        <span class="label">Sale</span>
+      </a>
+    </section>
+
+    <section class="checkout-cta">
+      <h3>Your cart is waiting</h3>
+      <a class="btn" href="/products">Browse Products</a>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

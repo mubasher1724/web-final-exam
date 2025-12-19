@@ -1,0 +1,163 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container">
+    <h1>Shopping Cart</h1>
+    <div class="cart-page">
+      <div class="cart-items" id="cart-items">
+        <!-- Items will be rendered here -->
+      </div>
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax:</span>
+          <span id="tax">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span id="total">$0.00</span>
+        </div>
+        <a href="/checkout" class="btn-checkout">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Cart functionality (inline for cart page)
+class Cart {
+  constructor() {
+    this.items = JSON.parse(localStorage.getItem('cart')) || {};
+    this.updateCartCount();
+  }
+
+  addItem(productName, price) {
+    if (this.items[productName]) {
+      this.items[productName].quantity += 1;
+    } else {
+      this.items[productName] = { price: price, quantity: 1 };
+    }
+    this.save();
+    this.updateCartCount();
+  }
+
+  removeItem(productName) {
+    if (this.items[productName]) {
+      this.items[productName].quantity -= 1;
+      if (this.items[productName].quantity <= 0) {
+        delete this.items[productName];
+      }
+    }
+    this.save();
+    this.updateCartCount();
+  }
+
+  getItems() {
+    return this.items;
+  }
+
+  getTotal() {
+    let total = 0;
+    for (const item in this.items) {
+      total += this.items[item].price * this.items[item].quantity;
+    }
+    return total;
+  }
+
+  save() {
+    localStorage.setItem('cart', JSON.stringify(this.items));
+  }
+
+  updateCartCount() {
+    const count = Object.values(this.items).reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountEl = document.querySelector('.cart .count');
+    if (cartCountEl) {
+      cartCountEl.textContent = count;
+    }
+  }
+}
+
+const cart = new Cart();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cartItemsEl = document.getElementById('cart-items');
+  const subtotalEl = document.getElementById('subtotal');
+  const taxEl = document.getElementById('tax');
+  const totalEl = document.getElementById('total');
+
+  function renderCart() {
+    const items = cart.getItems();
+    cartItemsEl.innerHTML = '';
+    let subtotal = 0;
+
+    for (const name in items) {
+      const item = items[name];
+      const itemTotal = item.price * item.quantity;
+      subtotal += itemTotal;
+
+      const itemEl = document.createElement('div');
+      itemEl.className = 'cart-item';
+      itemEl.innerHTML = `
+        <div class="cart-item-image">${getEmoji(name)}</div>
+        <div class="cart-item-details">
+          <h3>${name}</h3>
+          <p class="price">$${item.price.toFixed(2)}</p>
+          <div class="quantity-controls">
+            <button class="btn-quantity" data-action="decrease" data-name="${name}">-</button>
+            <span class="quantity">${item.quantity}</span>
+            <button class="btn-quantity" data-action="increase" data-name="${name}">+</button>
+          </div>
+        </div>
+        <button class="btn-remove" data-name="${name}">Remove</button>
+      `;
+      cartItemsEl.appendChild(itemEl);
+    }
+
+    const tax = subtotal * 0.1; // 10% tax
+    const total = subtotal + tax;
+
+    subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    taxEl.textContent = `$${tax.toFixed(2)}`;
+    totalEl.textContent = `$${total.toFixed(2)}`;
+  }
+
+  function getEmoji(name) {
+    const emojis = {
+      'Smartphone': '📱',
+      'Laptop': '💻',
+      'Headphones': '🎧',
+      'Smart Watch': '⌚',
+      'Tablet': '📱',
+      'Camera': '📷'
+    };
+    return emojis[name] || '📦';
+  }
+
+  cartItemsEl.addEventListener('click', (e) => {
+    const name = e.target.dataset.name;
+    if (e.target.classList.contains('btn-quantity')) {
+      if (e.target.dataset.action === 'increase') {
+        cart.addItem(name, cart.getItems()[name].price);
+      } else if (e.target.dataset.action === 'decrease') {
+        cart.removeItem(name);
+      }
+      renderCart();
+    } else if (e.target.classList.contains('btn-remove')) {
+      delete cart.items[name];
+      cart.save();
+      cart.updateCartCount();
+      renderCart();
+    }
+  });
+
+  renderCart();
+});
+</script>
+
+<%- include('partials/footer') %>
+

@@ -1,0 +1,296 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <h2 class="mb-0 form-title"><i class="bi bi-bag-check"></i> Checkout</h2>
+          <span class="pill-badge"><i class="bi bi-shield-lock"></i> Secure</span>
+    </div>
+
+        <!-- Order Summary -->
+        <div class="card-elevated p-4 mb-4">
+          <h4 class="section-heading">Order Summary</h4>
+          <div id="order-items">
+            <!-- Items will be rendered here -->
+          </div>
+          <hr class="divider-soft">
+          <div class="d-flex justify-content-between">
+            <strong>Total:</strong>
+            <strong id="order-total">$0.00</strong>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" class="needs-validation card-elevated p-4 p-md-5" novalidate>
+          <div class="row g-3">
+
+            <!-- First name -->
+            <div class="col-sm-6">
+              <label for="firstName" class="form-label">First name</label>
+              <input type="text" class="form-control" id="firstName" required>
+              <div class="invalid-feedback">First name is required.</div>
+    </div>
+
+            <!-- Last name -->
+            <div class="col-sm-6">
+              <label for="lastName" class="form-label">Last name</label>
+              <input type="text" class="form-control" id="lastName" required>
+              <div class="invalid-feedback">Last name is required.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-12">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+              <div class="invalid-feedback">Valid email is required.</div>
+            </div>
+
+            <!-- Address -->
+            <div class="col-12">
+              <label for="address" class="form-label">Address</label>
+              <input type="text" class="form-control" id="address" placeholder="123 Main St" required>
+              <div class="invalid-feedback">Please enter your address.</div>
+          </div>
+
+            <!-- Country -->
+            <div class="col-md-5">
+              <label for="country" class="form-label">Country</label>
+              <select class="form-select" id="country" required>
+                <option value="">Choose...</option>
+                <option>Pakistan</option>
+                <option>India</option>
+                <option>USA</option>
+              </select>
+              <div class="invalid-feedback">Please select a valid country.</div>
+            </div>
+
+            <!-- State -->
+            <div class="col-md-4">
+              <label for="state" class="form-label">State</label>
+              <input type="text" class="form-control" id="state" required>
+              <div class="invalid-feedback">State is required.</div>
+          </div>
+
+            <!-- Zip -->
+            <div class="col-md-3">
+              <label for="zip" class="form-label">Zip</label>
+              <input type="text" class="form-control" id="zip" required>
+              <div class="invalid-feedback">Zip code required.</div>
+          </div>
+        </div>
+
+          <hr class="divider-soft">
+
+          <!-- Payment Section -->
+          <h4 class="mb-2 section-heading">Payment</h4>
+          <div class="my-3 p-3 card-elevated">
+            <div class="form-check mb-2">
+              <input id="credit" name="paymentMethod" type="radio" class="form-check-input" checked required>
+              <label class="form-check-label" for="credit">Credit card</label>
+          </div>
+            <div class="form-check mb-2">
+              <input id="debit" name="paymentMethod" type="radio" class="form-check-input" required>
+              <label class="form-check-label" for="debit">Debit card</label>
+            </div>
+            <div class="form-check">
+              <input id="paypal" name="paymentMethod" type="radio" class="form-check-input" required>
+              <label class="form-check-label" for="paypal">PayPal</label>
+                        </div>
+                      </div>
+
+          <!-- Card details -->
+          <div class="row gy-3">
+            <div class="col-md-6">
+              <label for="cc-name" class="form-label">Name on card</label>
+              <input type="text" class="form-control" id="cc-name" required>
+              <div class="invalid-feedback">Name on card is required</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="cc-number" class="form-label">Credit card number</label>
+              <input type="text" class="form-control" id="cc-number" required>
+              <div class="invalid-feedback">Credit card number is required</div>
+                    </div>
+
+            <div class="col-md-3">
+              <label for="cc-expiration" class="form-label">Expiration</label>
+              <input type="text" class="form-control" id="cc-expiration" placeholder="MM/YY" required>
+              <div class="invalid-feedback">Expiration date required</div>
+                  </div>
+
+            <div class="col-md-3">
+              <label for="cc-cvv" class="form-label">CVV</label>
+              <input type="text" class="form-control" id="cc-cvv" required>
+              <div class="invalid-feedback">Security code required</div>
+                </div>
+              </div>
+
+          <hr class="divider-soft">
+
+          <!-- Submit -->
+          <button class="btn btn-primary btn-lg w-100" type="submit">
+            <i class="bi bi-credit-card me-2"></i>Pay now
+          </button>
+        </form>
+            </div>
+          </div>
+        </div>
+</main>
+
+<script>
+document.body.classList.add('checkout-body');
+</script>
+
+<script>
+// Cart functionality (global for checkout page)
+class Cart {
+  constructor() {
+    this.items = JSON.parse(localStorage.getItem('cart')) || {};
+    this.updateCartCount();
+  }
+
+  addItem(productName, price) {
+    if (this.items[productName]) {
+      this.items[productName].quantity += 1;
+    } else {
+      this.items[productName] = { price: price, quantity: 1 };
+    }
+    this.save();
+    this.updateCartCount();
+  }
+
+  removeItem(productName) {
+    if (this.items[productName]) {
+      this.items[productName].quantity -= 1;
+      if (this.items[productName].quantity <= 0) {
+        delete this.items[productName];
+      }
+    }
+    this.save();
+    this.updateCartCount();
+  }
+
+  getItems() {
+    return this.items;
+  }
+
+  getTotal() {
+    let total = 0;
+    for (const item in this.items) {
+      total += this.items[item].price * this.items[item].quantity;
+    }
+    return total;
+  }
+
+  save() {
+    localStorage.setItem('cart', JSON.stringify(this.items));
+  }
+
+  updateCartCount() {
+    const count = Object.values(this.items).reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountEl = document.querySelector('.cart .count');
+    if (cartCountEl) {
+      cartCountEl.textContent = count;
+    }
+  }
+}
+
+const cart = new Cart();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const orderItemsEl = document.getElementById('order-items');
+  const orderTotalEl = document.getElementById('order-total');
+
+  function renderOrderSummary() {
+    const items = cart.getItems();
+    orderItemsEl.innerHTML = '';
+    let total = 0;
+
+    for (const name in items) {
+      const item = items[name];
+      const itemTotal = item.price * item.quantity;
+      total += itemTotal;
+
+      const itemEl = document.createElement('div');
+      itemEl.className = 'd-flex justify-content-between mb-2';
+      itemEl.innerHTML = `
+        <span>${name} x ${item.quantity}</span>
+        <span>$${itemTotal.toFixed(2)}</span>
+      `;
+      orderItemsEl.appendChild(itemEl);
+    }
+
+    orderTotalEl.textContent = `$${total.toFixed(2)}`;
+  }
+
+  renderOrderSummary();
+});
+</script>
+
+<!-- JS -->
+<script>
+  (function() {
+    const form = document.getElementById('checkoutForm');
+    if (!form) return;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+
+    function updateFieldState(input) {
+      if (!input) return;
+      if (input.checkValidity()) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      } else {
+        input.classList.remove('is-valid');
+        input.classList.add('is-invalid');
+      }
+    }
+
+    function validateLive() {
+      const controls = form.querySelectorAll('input, select, textarea');
+      controls.forEach(ctrl => {
+        ctrl.addEventListener('input', function(){ updateFieldState(ctrl); });
+        ctrl.addEventListener('blur', function(){ updateFieldState(ctrl); });
+      });
+    }
+
+    validateLive();
+
+    form.addEventListener('submit', function(e) {
+      if (Object.keys(cart.items).length === 0) {
+        e.preventDefault();
+        alert('Your cart is empty. Please add items to cart before checkout.');
+        return;
+      }
+      if (!form.checkValidity()) {
+      e.preventDefault();
+        e.stopPropagation();
+        form.classList.add('was-validated');
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) {
+          firstInvalid.classList.add('is-invalid');
+          firstInvalid.focus();
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      e.preventDefault();
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Processing...';
+      }
+      setTimeout(function(){
+        // Clear cart
+        localStorage.removeItem('cart');
+        cart.items = {};
+        cart.updateCartCount();
+        window.location.href = '/success';
+      }, 1200);
+    });
+  })();
+</script>
+
+<%- include('partials/footer') %>
